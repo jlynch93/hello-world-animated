@@ -1,0 +1,132 @@
+/* Fancy animated Hello World styles */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Comic Sans MS', 'Lucida Handwriting', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(45deg, #1a1a2e, #16213e, #0f3460);
+    position: relative;
+}
+
+/* Floating particles animation */
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 1%, transparent 10%);
+    background-size: 20px 20px;
+    animation: float 20s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+    25% { transform: translateY(-100px) translateX(50px) rotate(90deg); }
+    50% { transform: translateY(-200px) translateX(100px) rotate(180deg); }
+    75% { transform: translateY(-100px) translateX(-50px) rotate(270deg); }
+}
+
+.container {
+    position: relative;
+    text-align: center;
+    z-index: 10;
+}
+
+.hello {
+    font-size: 5rem;
+    color: #fff;
+    margin: 0;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+    animation: bounce 2s ease-in-out infinite alternate;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 400% 400%;
+    animation: gradientShift 4s ease infinite;
+}
+
+.world {
+    font-size: 3rem;
+    color: #ffeaa7;
+    margin: -50px 0 0 0;
+    text-shadow: 0 0 15px rgba(255, 230, 167, 0.5);
+    animation: rotateIn 1s ease-out 2s forwards;
+    opacity: 0;
+}
+
+@keyframes bounce {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-50px) scale(1.1); }
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes rotateIn {
+    0% { opacity: 0; transform: rotateY(-180deg) scale(0.5); }
+    60% { opacity: 1; transform: rotateY(10deg) scale(1.05); }
+    100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+}
+
+/* Sparkle effect */
+.glow {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.5) 0%, transparent 70%);
+    animation: pulse 3s ease-in-out infinite;
+    z-index: -1;
+    top: -100px;
+    left: -100px;
+    filter: blur(30px);
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(2); opacity: 0.8; }
+}
+
+/* Additional sparkles */
+body::before {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #fff;
+    border-radius: 50%;
+    animation: sparkle 3s infinite alternate;
+}
+
+body::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #ff6b6b;
+    border-radius: 50%;
+    animation: sparkle 2s infinite alternate-reverse;
+    top: 100px;
+    left: 50px;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+}
